@@ -10,7 +10,9 @@ description: >
 # read-paper
 
 Turn a paper into a note that fits this repo. Read `CLAUDE.md` first — its cardinal rules
-override anything here if they ever conflict.
+override anything here if they ever conflict — then follow the method in `docs/reading-method.md`
+and the stance in `docs/research-stance.md`. Assume the human did **pass 1** (manual skim)
+themselves; you provide **pass 2** (this summary) and offer **pass 3** (`/go-deeper`).
 
 `--effort` (default `med`):
 - **low** — sections 1–2 (summary) + topics only. Fast skim.
@@ -38,15 +40,20 @@ override anything here if they ever conflict.
 5. **Write the note** at `papers/<year>-<kebab-title>.md` from `templates/paper.md`:
    - Fill frontmatter (leave `rating:` blank — the user sets it; `status: skimmed` unless
      told otherwise; `added:` = today).
-   - **Key insights** ≤100 words; **Implementation & results** ≤100 words. Dense, no hedging,
-     not a rephrased abstract.
-   - **How this relates to what I've read**: `[[slug]]` links to related notes with the
-     relationship (builds-on / contradicts / same-method / supersedes). Empty DB → say so.
+   - **Key insights** ≤100 words — *lead with the contribution in one sentence: the question
+     the paper answers* (Mitzenmacher), then the non-obvious ideas. **Implementation & results**
+     ≤100 words. Dense, no hedging, not a rephrased abstract.
+   - **How this relates to what I've read**: classify the contribution (new idea / implementation
+     / unification — Mitzenmacher) and state novelty vs `[[related notes]]` with the relationship
+     (builds-on / contradicts / same-method / supersedes). Empty DB in this area → say so.
    - Cite 2–4 key claims with **deep links** (HTML anchors `#S3`, `#S3.SS1`, `#S3.p4`,
      `#S3.F2`, `#S3.E4`; or `pdf#page=N`).
-   - **🟡 Your take (open)**: 3–5 sharp, paper-specific prompts. **Do not answer them.**
-     Good prompts target the weakest claim, the assumption you'd test, the connection to the
-     user's work, or where it disagrees with `[[an existing note]]`. Generic prompts are useless.
+   - **🟡 Your take (open)**: 3–5 sharp, paper-specific prompts drawn from the critical + creative
+     lenses (`docs/reading-method.md`). Include at least one **critical** (weakest claim /
+     unadmitted limitation / questionable assumption / does it scale — Sutton), one **creative**
+     (*"what would you do next from here?"* / generalization / link to `[[an existing note]]`),
+     and one **goal-driven** (how it bears on the human's own work — Schulman). **Do not answer
+     them.** Generic prompts are useless.
    - Seed **Q&A log** with the extraction provenance (source fetched, effort level, anything
      checked at high effort).
 

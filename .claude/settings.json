@@ -6,6 +6,7 @@
       "Write",
       "Edit",
       "Read",
+      "Bash(uv:*)",
       "Bash(rg:*)",
       "Bash(ls:*)",
       "Bash(git status:*)",

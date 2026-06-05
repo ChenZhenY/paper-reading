@@ -7,3 +7,8 @@
 # Don't hoard whole papers — this repo references by link, not by file.
 # Remove this line if you deliberately want to keep a PDF.
 *.pdf
+
+# Python / uv — the local env is reproducible from pyproject.toml + uv.lock
+.venv/
+__pycache__/
+*.pyc

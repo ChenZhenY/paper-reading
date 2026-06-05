@@ -25,8 +25,24 @@ Ingests a paper into a distilled note: a ~200-word summary (key insights +
 implementation & results), auto-labeled topics, deep links to key claims, a relation to
 what you've already read, and sharp prompts for your own take.
 
-Coming next: `/go-deeper` (AI asks itself the hard questions), `/reorganize` (regroup by
-evolving topics), `/map` (Mermaid mind-map of a topic).
+## Roadmap
+
+**v1 — done (now).** markdown-per-paper notes, `CLAUDE.md` operating rules, the note
+template, `INDEX.md`, and `/read-paper`.
+
+**v2 — next.** Three skills:
+- `/go-deeper <paper> [--effort]` — the AI generates its *own* hard questions (weakest claim,
+  untested assumption, missing related work, conflicts with `[[an existing note]]`); at higher
+  effort it searches related work and reads the linked `code:` repo, then appends to the Q&A
+  log. This is the engine that "gradually grabs more nuance" without you transcribing.
+- `/reorganize` — re-reads all frontmatter, proposes taxonomy merges/splits as topics mature,
+  and updates topic pages + `INDEX.md`. Shows a diff before moving anything (git makes it safe).
+- `/map <topic>` — emits a Mermaid mind-map (renders in GitHub/VS Code/Obsidian) plus a short
+  prose overview: papers as nodes, edges = builds-on / contradicts / same-method.
+
+**v3 — only if needed.** An optional embeddings index for semantic search, added *only* when
+`rg` over a few hundred notes starts to hurt. Deferred on purpose — it's the one piece that
+breaks the "lightweight, no-infra" promise, so we don't pay for it until the pain is real.
 
 ## Philosophy
 
@@ -34,4 +50,6 @@ AI now handles **extraction** well, and extraction is *regenerable on demand* �
 transcribe papers. AI cannot do **encoding**: your judgments, critiques, and connections.
 That's the generative act of research, and it's exactly what builds durable understanding.
 This repo offloads the first and **forces** the second. The full operating rules for the
-AI are in [CLAUDE.md](CLAUDE.md).
+AI are in [CLAUDE.md](CLAUDE.md); the reading method and research stance it follows — grounded
+in Mitzenmacher, Karpathy, Schulman, Nielsen, and Sutton — are in
+[`docs/reading-method.md`](docs/reading-method.md) and [`docs/research-stance.md`](docs/research-stance.md).
