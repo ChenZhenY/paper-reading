@@ -1,0 +1,9 @@
+# Personal, machine-local Claude settings (keep out of the shared repo)
+.claude/settings.local.json
+
+# OS cruft
+.DS_Store
+
+# Don't hoard whole papers — this repo references by link, not by file.
+# Remove this line if you deliberately want to keep a PDF.
+*.pdf
