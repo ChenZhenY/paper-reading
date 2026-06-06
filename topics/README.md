@@ -19,6 +19,7 @@ tagged with it (and how they relate).
 ### language-models
 - [llm](llm.md)
 - [scaling-laws](scaling-laws.md)
+- [fine-tuning](fine-tuning.md)
 
 ## Conventions
 - **Areas are a navigation layer, not folders.** Paper `topics:` frontmatter stays a *flat* list of

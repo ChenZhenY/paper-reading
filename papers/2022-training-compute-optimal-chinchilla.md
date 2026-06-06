@@ -9,7 +9,7 @@ html: https://ar5iv.org/abs/2203.15556
 topics: [llm, scaling-laws]
 status: read
 rating:
-related: []
+related: [2025-overtrained-language-models-harder-finetune]
 added: 2026-06-05
 ---
 
@@ -37,8 +37,9 @@ all runs and minimize under a compute constraint. Fitted exponents (a, b): (.50,
 ## How this relates to what I've read
 **Contribution type: an empirical correction / re-measurement** — it proposes no new model; it
 re-measures the scaling trade-off and overturns **Kaplan et al. (2020)**, whose laws under-weighted
-data (a learning-rate-schedule confound). This is the **first paper in a new cluster** — unrelated to
-the TAMP / manipulation notes, so `related:` is empty. Filed under the `llm` and `scaling-laws`
+data (a learning-rate-schedule confound). It now anchors the `language-models` cluster (still unrelated to the TAMP / manipulation notes); its
+first neighbour is [[2025-overtrained-language-models-harder-finetune]], which carries the story
+*past* compute-optimal — extra pre-training tokens eventually *hurt* fine-tunability. Filed under the `llm` and `scaling-laws`
 topics. Natural neighbours to add next: **Kaplan et al. 2020** (the laws this corrects) and **GPT-3**
 (the "too big, undertrained" exhibit).
 
@@ -80,3 +81,4 @@ What makes their visualization worth reusing:
 - **2026-06-05 — ingested via `/read-paper`.** Source read: ar5iv (`https://ar5iv.labs.arxiv.org/abs/2203.15556`); arXiv 2203.15556, NeurIPS 2022 (Hoffmann, Borgeaud, Mensch, … Sifre). No official code/weights released → `code:` omitted.
 - **Figure:** `assets/chinchilla-isoflop-reconstruction.png` is an original synthetic reconstruction from `tools/plots/chinchilla_isoflop.py` (matplotlib, in the local uv env) — to learn the technique, not the paper's data.
 - **Deep links:** Approach 1 / fix models, vary tokens — [§3.1](https://ar5iv.org/abs/2203.15556#S3.SS1); Approach 2 / IsoFLOP — [§3.2](https://ar5iv.org/abs/2203.15556#S3.SS2); Approach 3 / parametric L(N,D) — [§3.3](https://ar5iv.org/abs/2203.15556#S3.SS3); IsoFLOP + frontier — [Fig 3](https://ar5iv.org/abs/2203.15556#S3.F3); three-method overlay — [Fig 1](https://ar5iv.org/abs/2203.15556#S1.F1).
+- **2026-06-05 — neighbour added:** [[2025-overtrained-language-models-harder-finetune]] bears on the open take-prompt about where the frontier *bends* (inference-driven overtraining): it studies the post-compute-optimal regime and finds a fine-tunability cost. (Cross-reference only — that take-prompt is still yours.)
