@@ -1,3 +1,7 @@
+---
+area: robotics
+---
+
 # Robotic Manipulation
 
 Umbrella for robots physically manipulating objects. Too broad to navigate by alone — use the

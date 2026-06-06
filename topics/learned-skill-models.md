@@ -1,3 +1,7 @@
+---
+area: robotics
+---
+
 # Learned Skill Models
 
 Learning a predictive model of what a parameterized skill *does*, then planning with it instead of

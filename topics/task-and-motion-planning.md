@@ -1,3 +1,7 @@
+---
+area: robotics
+---
+
 # Task and Motion Planning (TAMP)
 
 Planning that jointly chooses a discrete sequence of skills/actions *and* their continuous motion

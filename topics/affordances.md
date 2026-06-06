@@ -1,3 +1,7 @@
+---
+area: robotics
+---
+
 # Affordances
 
 What actions an object or scene affords. Here, pushed beyond the usual one-step actionability map.

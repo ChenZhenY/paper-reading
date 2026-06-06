@@ -1,3 +1,7 @@
+---
+area: robotics
+---
+
 # Contact-Rich Manipulation
 
 Manipulation dominated by making/breaking contact and controlling forces — pushing, pivoting,

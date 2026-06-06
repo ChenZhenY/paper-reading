@@ -1,3 +1,7 @@
+---
+area: language-models
+---
+
 # Scaling Laws
 
 How model loss and the *optimal* allocation of resources vary as power laws in compute, parameters,

@@ -1,3 +1,7 @@
+---
+area: robotics
+---
+
 # Lifelong / Continual Learning
 
 Adding skills and tasks incrementally over a robot's lifetime without retraining from scratch.

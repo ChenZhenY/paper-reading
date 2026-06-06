@@ -9,7 +9,8 @@ shareable summaries.
 There is no database server. The "database" is:
 - The **YAML frontmatter** of every file in `papers/` (machine-readable fields).
 - `INDEX.md` — a master table regenerated from that frontmatter.
-- `topics/` — one page per topic, an evolving taxonomy.
+- `topics/` — one page per topic (each declaring an `area:`), an evolving taxonomy grouped into a
+  few **areas** (currently `robotics`, `language-models`); the by-area tree lives in `topics/README.md`.
 - Plain-text search (`rg`) over all of the above.
 
 Before writing or answering, **read `INDEX.md` and grep `papers/` + `topics/`** so your
@@ -95,4 +96,6 @@ add a dependency only when a script genuinely needs it, via `uv add <pkg>` (upda
 ## Skills
 
 - `/read-paper <url|path> [--effort low|med|high]` — ingest a paper into a note.
-- (planned) `/go-deeper`, `/reorganize`, `/map` — see the Roadmap in `README.md`.
+- `/reorganize` — re-derive the taxonomy (areas + topics) and cross-links; regenerate `INDEX.md`.
+- `/map <topic|all>` — Mermaid graph + prose overview of a topic or the whole DB.
+- (planned) `/go-deeper` — see the Roadmap in `README.md`.

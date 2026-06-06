@@ -17,11 +17,15 @@ Maintain the database as it grows. Follow `CLAUDE.md` and the taste in `docs/res
 2. **Re-derive topics.** Cluster papers by what they're actually about. Propose a taxonomy:
    merge near-duplicate topics, split overloaded ones, rename for clarity. Prefer few meaningful
    topics over many tiny ones (Nielsen: importance over volume). Slugs stay lowercase-kebab.
+   Group topics into a small set of **areas** (currently `robotics`, `language-models`); mint a new
+   area only when a topic genuinely fits none. Paper `topics:` stay a flat slug list — areas are a
+   navigation layer, not folders.
 3. **Show the plan first.** Print the proposed taxonomy and any file renames/moves before doing
    them, and wait for confirmation. (Editing frontmatter `topics` and writing topic pages needs
    no confirmation; moving/renaming files does.)
-4. **Write topic pages.** For each topic, create/update `topics/<slug>.md`: a one-line definition
-   plus its member papers, each with the one-line relationship to the topic. Use `[[note]]` links.
+4. **Write topic pages.** For each topic, create/update `topics/<slug>.md`: `area:` frontmatter, a
+   one-line definition, then its member papers, each with the one-line relationship to the topic.
+   Use `[[note]]` links. Regenerate `topics/README.md` as the by-area tree.
 5. **Cross-link.** Set each note's `related:` frontmatter to the slugs of genuinely related notes,
    and ensure "How this relates" names the relationship (builds-on / contradicts / same-method /
    supersedes / complements). This is the graph `/map` traverses.

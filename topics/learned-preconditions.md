@@ -1,3 +1,7 @@
+---
+area: robotics
+---
+
 # Learned Preconditions
 
 Learning *when* a skill will succeed — a feasibility gate over states — and using it to prune a

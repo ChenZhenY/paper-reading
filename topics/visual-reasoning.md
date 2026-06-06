@@ -1,3 +1,7 @@
+---
+area: robotics
+---
+
 # Visual Reasoning (for planning)
 
 Reasoning from raw images about what sequence of physical actions a scene permits.
