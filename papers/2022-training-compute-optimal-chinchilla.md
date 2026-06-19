@@ -1,8 +1,10 @@
 ---
 title: "Training Compute-Optimal Large Language Models"
+short: "Chinchilla"
 authors: [Jordan Hoffmann, Sebastian Borgeaud, Arthur Mensch, et al.]
 year: 2022
 venue: NeurIPS 2022
+summary: "Shows compute-optimal LLM training scales model size and data equally (~20 tokens/param); most large models were badly undertrained. Chinchilla-70B beats Gopher-280B at equal compute."
 url: https://arxiv.org/abs/2203.15556
 pdf: https://arxiv.org/pdf/2203.15556
 html: https://ar5iv.org/abs/2203.15556

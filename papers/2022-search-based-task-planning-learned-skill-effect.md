@@ -1,8 +1,10 @@
 ---
 title: Search-Based Task Planning with Learned Skill Effect Models for Lifelong Robotic Manipulation
+short: "SEM"
 authors: [Jacky Liang, Mohit Sharma, Alex LaGrassa, Shivam Vats, Saumya Saxena, Oliver Kroemer]
 year: 2022
 venue: ICRA
+summary: "Plans long-horizon manipulation by searching directly over parameterized skills whose effects a learned GNN predicts — no symbolic operators or simulator needed at planning time."
 url: https://arxiv.org/abs/2109.08771
 pdf: https://arxiv.org/pdf/2109.08771
 html: https://ar5iv.org/abs/2109.08771

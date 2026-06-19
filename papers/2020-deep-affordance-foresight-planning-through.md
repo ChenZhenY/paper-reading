@@ -1,8 +1,10 @@
 ---
 title: "Deep Affordance Foresight: Planning Through What Can Be Done in the Future"
+short: "DAF"
 authors: [Danfei Xu, Ajay Mandlekar, Roberto Martín-Martín, et al.]
 year: 2020
 venue: ICRA 2021
+summary: "Redefines affordances recursively — whether future skill-chains stay feasible — so a robot chooses actions by what they enable downstream, learned from trial-and-error feasibility alone."
 url: https://arxiv.org/abs/2011.08424
 pdf: https://arxiv.org/pdf/2011.08424
 html: https://ar5iv.org/abs/2011.08424

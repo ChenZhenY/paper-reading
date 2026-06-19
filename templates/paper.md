@@ -1,8 +1,10 @@
 ---
 title:
+short:            # short nickname/acronym (e.g. RTC, SAIL, π₀.₇) — the graph node label
 authors: []
 year:
 venue:
+summary:          # one declarative sentence (≤25 words) — the contribution; shown on hover in graph.html
 url:
 pdf:
 html:

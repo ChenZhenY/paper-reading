@@ -1,8 +1,10 @@
 ---
 title: Learning Preconditions of Hybrid Force-Velocity Controllers for Contact-Rich Manipulation
+short: "HFVC Preconditions"
 authors: [Jacky Liang, Xianyi Cheng, Oliver Kroemer]
 year: 2022
 venue: CoRL 2022
+summary: "Learns a precondition classifier over partial point clouds predicting when analytic hybrid force-velocity controllers succeed, enabling contact-rich manipulation without precise models or vision."
 url: https://arxiv.org/abs/2206.12728
 pdf: https://arxiv.org/pdf/2206.12728
 html: https://ar5iv.org/abs/2206.12728

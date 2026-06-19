@@ -1,8 +1,10 @@
 ---
 title: "Deep Visual Reasoning: Learning to Predict Action Sequences for Task and Motion Planning from an Initial Scene Image"
+short: "Deep Visual Reasoning"
 authors: [Danny Driess, Jung-Su Ha, Marc Toussaint]
 year: 2020
 venue: "RSS 2020"
+summary: "From one scene image, predicts feasible action sequences via per-object masks + a recurrent head, so the planner solves ~one trajectory optimization instead of exponential search."
 url: https://arxiv.org/abs/2006.05398
 pdf: https://arxiv.org/pdf/2006.05398
 html: https://ar5iv.org/abs/2006.05398

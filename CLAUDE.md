@@ -9,6 +9,8 @@ shareable summaries.
 There is no database server. The "database" is:
 - The **YAML frontmatter** of every file in `papers/` (machine-readable fields).
 - `INDEX.md` — a master table regenerated from that frontmatter.
+- `graph.html` — an interactive, Obsidian-style force-graph of papers + topics (built by
+  `tools/build_graph.py`), regenerated from the same frontmatter. A view, not a source.
 - `topics/` — one page per topic (each declaring an `area:`), an evolving taxonomy grouped into a
   few **areas** (currently `robotics`, `language-models`); the by-area tree lives in `topics/README.md`.
 - Plain-text search (`rg`) over all of the above.
@@ -23,9 +25,11 @@ output is relational ("unlike `[[x]]`, this…") rather than generic.
 
 ```yaml
 title:            # full title
+short:            # short nickname/acronym (e.g. RTC, SAIL, π₀.₇) — the graph node label
 authors:          # [first, ...]  (first few is fine)
 year:             # int
 venue:            # conf/journal or "preprint"
+summary:          # one declarative sentence (≤25 words) — the contribution; shown on hover in graph.html
 url:              # landing page (e.g. arxiv abs)
 pdf:              # direct PDF link
 html:             # arxiv/ar5iv HTML link if it exists (deep-linkable) — else omit
@@ -48,7 +52,9 @@ added:            # YYYY-MM-DD
    human. See cardinal rules.
 5. **Q&A log** — accumulates discussion over time (from `/read-paper` and later `/go-deeper`).
 
-Total of sections 1+2 is ~200 words. Be dense; cut hedging.
+Total of sections 1+2 is ~200 words. Be dense; cut hedging — and cut anything recoverable from the
+`related:` notes: sections 1–2 (like `summary:`) are the *delta* over what the DB already holds, not a
+self-contained abstract. The `/read-paper` skill's "Information-gain bar" enforces this across all three.
 
 ## Cardinal rules
 
@@ -62,7 +68,8 @@ Total of sections 1+2 is ~200 words. Be dense; cut hedging.
    figure `#S3.F2`, equation `#S3.E4`. PDF fallback: `<pdf-url>#page=N`.
 4. **Reuse topic slugs.** Read `topics/` first; only mint a new topic when genuinely new,
    and create/update its page when you do.
-5. **Keep `INDEX.md` in sync.** Every new/edited note updates its row.
+5. **Keep derived views in sync.** Every new/edited note updates its `INDEX.md` row; regenerate
+   `graph.html` with `uv run tools/build_graph.py`. Both are rebuilt from frontmatter — never hand-edit them.
 6. **Don't hoard.** Reference papers by link; don't commit PDFs (see `.gitignore`).
 7. **Extraction is regenerable; don't pad.** If detail is needed later, the human asks and
    you re-derive it from the live link. Notes are an index + judgments, not a transcript.
@@ -98,4 +105,5 @@ add a dependency only when a script genuinely needs it, via `uv add <pkg>` (upda
 - `/read-paper <url|path> [--effort low|med|high]` — ingest a paper into a note.
 - `/reorganize` — re-derive the taxonomy (areas + topics) and cross-links; regenerate `INDEX.md`.
 - `/map <topic|all>` — Mermaid graph + prose overview of a topic or the whole DB.
+- `/graph` — regenerate `graph.html`, an interactive force-graph of papers + topics; open it in a browser.
 - (planned) `/go-deeper` — see the Roadmap in `README.md`.

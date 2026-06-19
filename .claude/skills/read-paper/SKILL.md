@@ -39,10 +39,14 @@ themselves; you provide **pass 2** (this summary) and offer **pass 3** (`/go-dee
 
 5. **Write the note** at `papers/<year>-<kebab-title>.md` from `templates/paper.md`:
    - Fill frontmatter (leave `rating:` blank — the user sets it; `status: skimmed` unless
-     told otherwise; `added:` = today).
+     told otherwise; `added:` = today). Write a one-sentence `summary:` (≤25 words, declarative —
+     the contribution, not a rhetorical question); it's what the `graph.html` hover shows. Set a
+     `short:` nickname (the paper's acronym/handle, e.g. RTC, SAIL, π₀.₇) — used as the graph node label.
    - **Key insights** ≤100 words — *lead with the contribution in one sentence: the question
      the paper answers* (Mitzenmacher), then the non-obvious ideas. **Implementation & results**
-     ≤100 words. Dense, no hedging, not a rephrased abstract.
+     ≤100 words. Dense, no hedging, not a rephrased abstract — and like `summary:`, each is the
+     **delta over the related work** (see "Information-gain bar"): don't spend the budget restating
+     framing or background the `related:` notes already establish.
    - **How this relates to what I've read**: classify the contribution (new idea / implementation
      / unification — Mitzenmacher) and state novelty vs `[[related notes]]` with the relationship
      (builds-on / contradicts / same-method / supersedes). Empty DB in this area → say so.
@@ -56,15 +60,42 @@ themselves; you provide **pass 2** (this summary) and offer **pass 3** (`/go-dee
      them.** Generic prompts are useless.
    - Seed **Q&A log** with the extraction provenance (source fetched, effort level, anything
      checked at high effort).
+   - **Check word limits.** Run `uv run tools/check_notes.py papers/<slug>.md` — it flags any
+     `summary:` over 25 words or a Key-insights / Implementation section over 100. Trim until it passes.
+   - **Maximize information gain over the related work** (see "Information-gain bar"). Launch a verifier
+     **subagent** (Agent tool, `general-purpose`) given this note's `summary:`, **Key insights**, and
+     **Implementation & results**, plus its "How this relates to what I've read" section and the titles +
+     summaries of its `related:` notes. For each of the three, ask: *is this content recoverable from the
+     related-work framing — or does it add the marginal thing only THIS paper contributes (its specific
+     mechanism, move, or result)?* The subagent flags any section that is derivable from / interchangeable
+     with its neighbours or leans on shared problem-framing, background, or generic intro, and names what's
+     missing. Rewrite the flagged sections to lead with the delta, then re-run both checks.
 
 6. **Update the taxonomy.** Create/append each used topic's page in `topics/` with a one-line
    definition and a link to this note.
 
-7. **Update `INDEX.md`.** Add a row (newest on top): `| [[title]](papers/slug.md) | year | topics | status | ★ |`. Remove the "No papers yet" placeholder if present.
+7. **Update the derived views.** Add an `INDEX.md` row (newest on top): `| [[title]](papers/slug.md) | year | topics | status | ★ |` (remove the "No papers yet" placeholder if present), then run `uv run tools/build_graph.py` to refresh `graph.html` from the new frontmatter.
 
 8. **Hand back to the human.** In chat: show the 200-word summary, then surface the
    take-prompts and explicitly ask for their view (their answers go into "Your take"; offer to
    paste them in and flip 🟡→🟢). Offer `/go-deeper` if the paper looks worth it.
+
+## Information-gain bar
+
+Applies to **every AI-extracted part of the note** — the one-line `summary:`, **Key insights**, and
+**Implementation & results** (not "Your take" — that's the human's, never touched). Treat each as **the
+delta**: the marginal information this paper adds *over its related work*, not a standalone blurb or
+abstract. The reader is assumed to already know the neighbours, so **omit what they already carry** —
+shared problem-framing, background, and generic intro ("a method for X", "improves Y") — and spend the
+word budget on what only this paper does: its specific mechanism, move, or result.
+
+**Information-gain test:** compare each section against the note's related work (its `related:` notes + the
+"How this relates" section). *If the text is recoverable from — or interchangeable with — that framing, it
+has zero information gain and must be rewritten.* E.g. "speeds up a robot policy" is pure shared framing
+(every neighbour does that); "runs slow flow VLAs in real time by inpainting the next action chunk while
+freezing actions that execute during latency" is the delta — it names the move only this paper makes. (The
+contribution sentence that opens **Key insights** may state the problem; the remaining words must be delta,
+not background.)
 
 ## Don'ts
 - Don't fill in "Your take." Don't invent the user's opinions.

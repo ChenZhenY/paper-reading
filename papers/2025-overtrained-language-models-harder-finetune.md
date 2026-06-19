@@ -1,8 +1,10 @@
 ---
 title: "Overtrained Language Models Are Harder to Fine-Tune"
+short: "Overtrained LMs"
 authors: [Jacob Mitchell Springer, Sachin Goyal, Kaiyue Wen, et al.]
 year: 2025
 venue: preprint
+summary: "Beyond an inflection point, extra pre-training makes models harder to fine-tune and worse downstream — rising parameter sensitivity means pre-training loss no longer predicts downstream quality."
 url: https://arxiv.org/abs/2503.19206
 pdf: https://arxiv.org/pdf/2503.19206
 html: https://arxiv.org/html/2503.19206

@@ -12,3 +12,6 @@
 .venv/
 __pycache__/
 *.pyc
+
+# Generated graph view — regenerable from frontmatter via tools/build_graph.py (run /graph)
+graph.html

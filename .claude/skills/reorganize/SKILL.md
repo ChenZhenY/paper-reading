@@ -29,7 +29,8 @@ Maintain the database as it grows. Follow `CLAUDE.md` and the taste in `docs/res
 5. **Cross-link.** Set each note's `related:` frontmatter to the slugs of genuinely related notes,
    and ensure "How this relates" names the relationship (builds-on / contradicts / same-method /
    supersedes / complements). This is the graph `/map` traverses.
-6. **Regenerate `INDEX.md`.** Rebuild the table from frontmatter, newest first.
+6. **Regenerate the derived views.** Rebuild `INDEX.md` from frontmatter (newest first), then run
+   `uv run tools/build_graph.py` to regenerate `graph.html`.
 7. **Report.** Summarize what changed and flag any notes whose **Your take** is still empty —
    the human owes those a judgment (proactivity).
 
