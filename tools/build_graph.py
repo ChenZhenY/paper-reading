@@ -203,12 +203,12 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 <script>
 const DATA = /*__DATA__*/;
 
-const AREA_COLORS = { "robotics":"#4da3ff", "language-models":"#7ee787", "generative-models":"#ff7b9c" };
-const STATUS_COLORS = { "skimmed":"#9aa0a6", "read":"#4da3ff", "deep":"#7ee787" };
+const AREA_COLORS = { "robotics":"#4da3ff", "language-models":"#7ee787", "generative-models":"#ff7b9c", "vision":"#d2a8ff" };
+const STATUS_COLORS = { "queued":"#f0883e", "skimmed":"#9aa0a6", "read":"#4da3ff", "deep":"#7ee787" };
 const TOPIC_COLOR = "#e3b341", DIM = "#5a5d66", PAPER_FALLBACK = "#9aa0a6";
 const LEGENDS = {
-  area:   [["robotics","#4da3ff"],["language-models","#7ee787"],["generative-models","#ff7b9c"],["topic","#e3b341"]],
-  status: [["skimmed","#9aa0a6"],["read","#4da3ff"],["deep","#7ee787"],["topic","#e3b341"]],
+  area:   [["robotics","#4da3ff"],["language-models","#7ee787"],["generative-models","#ff7b9c"],["vision","#d2a8ff"],["topic","#e3b341"]],
+  status: [["queued","#f0883e"],["skimmed","#9aa0a6"],["read","#4da3ff"],["deep","#7ee787"],["topic","#e3b341"]],
   rating: [["rated","#e3b341"],["unrated","#5a5d66"],["topic","#e3b341"]],
   year:   [["2020","hsl(205,70%,28%)"],["2023","hsl(205,70%,48%)"],["2026","hsl(205,70%,70%)"],["topic","#e3b341"]],
 };

@@ -25,6 +25,14 @@ Ingests a paper into a distilled note: a ~200-word summary (key insights +
 implementation & results), auto-labeled topics, deep links to key claims, a relation to
 what you've already read, and sharp prompts for your own take.
 
+```
+/add-to-list <url> [--note "why"]
+```
+
+Bookmarks a paper you *haven't* read: frontmatter, topics, `related:` links (so it appears in
+`INDEX.md` and the graph, coloured `queued`), plus a 1–3 sentence AI hot take from the knowledge
+base. Upgrade later with `/read-paper` on the stub.
+
 ## Roadmap
 
 **v1 — done (now).** markdown-per-paper notes, `CLAUDE.md` operating rules, the note

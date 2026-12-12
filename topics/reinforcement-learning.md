@@ -21,5 +21,22 @@ cluster: RL methods aim to *exceed* the behavior they're trained on, not just ex
   700 h of mocap to distill human-motion priors into a humanoid whole-body controller (the opposite end
   from QGF's "spend compute to raise return").
 
+- [[2026-morphometric-imitation-hand-retargeting-sim-to-real]] *(queued)* — residual RL that refines a kinematically retargeted human reference into dynamically feasible robot demos, using object pose + contact from the human motion.
+
+- [[2026-training-reasoning-models-simulation-real-robots]] — **PEAR**: Robot-Use RL post-trains a
+  reasoning LM in simulation from task success alone, moving it from near-zero robot use to LIBERO,
+  RoboDojo, RoboLab and real-robot transfer without demonstrations.
+- [[2026-flashrobo-realtime-reasoning-policy]] — **FlashRobo**: a second GRPO stage on PEAR-27B.
+  The reward is no longer binary success: among successes of one scene, shorter traces score higher,
+  and that penalty is gated off while fewer than half the rollouts succeed.
+
+- [[2026-eigendexplore-structured-exploration-dexterous-manipulation]] — **EigenDEXplore**:
+  human-hand PCA shapes PPO's exploration covariance while full joint-space policy actions preserve
+  motions outside the prior.
+
+- [[2026-blind-proprioceptive-assembly]] — **Blind Assembly**: PPO from a 0.6 s joint/action
+  history, no vision/F/T/tactile; a training-only contact-class decoder densifies the sparse
+  assembly reward. Peg insertion transfers zero-shot; gear/nut stay in sim.
+
 _(Filed under `robotics` because RL enters this DB via robot/control policy learning; it may
 graduate to its own area as non-control RL papers accumulate — `/reorganize` can re-derive.)_

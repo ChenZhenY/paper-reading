@@ -1,0 +1,42 @@
+---
+title: "NovaFlow: Zero-Shot Manipulation via Actionable Flow from Generated Videos"
+short: "NovaFlow"
+authors: [Hongyu Li, George Konidaris, Lingfeng Sun, Jiahui Fu, Yafei Hu, Duy Ta, Jennifer Barry]
+year: 2025
+venue: preprint
+summary: "Distills 3D object flow from an off-the-shelf generated task video, then executes it analytically (Kabsch/MPC) for demo-free cross-embodiment zero-shot manipulation."
+url: https://arxiv.org/abs/2510.08568
+pdf: https://arxiv.org/pdf/2510.08568
+html: https://arxiv.org/html/2510.08568v1
+topics: [robotic-manipulation, object-flow, world-models, sam]
+status: skimmed
+rating:
+related: [2026-f2f-ap-flow-to-future-async-policy, 2026-do-as-i-do-dexterous-manipulation-data]
+added: 2026-07-12
+---
+
+# NovaFlow: Zero-Shot Manipulation via Actionable Flow from Generated Videos
+
+## Key insights
+Can you manipulate a novel task zero-shot — no demos, no policy training — by *watching an imagined video of it*? NovaFlow's answer: don't imitate pixels; distill them into **3D object flow** (dense object point-tracks) and make *that* the embodiment-agnostic action interface. Why flow pays off: it strips a generated video's uncontrollable appearance down to metric object motion any robot can execute — rigid objects via Kabsch (SVD) grasp transforms, deformables via particle-MPC — so one plan transfers across embodiments with zero training. And flow is the robust part: upstream flow estimation rarely fails; the bottleneck moves downstream to grasping/contact ([§4.4](https://arxiv.org/html/2510.08568v1#S4.SS4)).
+
+## Implementation & results
+Pipeline ([§3.1](https://arxiv.org/html/2510.08568v1#S3.SS1)): text→video (Wan 2.1 I2V/FLF2V, or Veo) → monocular depth (MegaSaM) + median-scale calibration → 3D point tracking (TAPIP3D, 32×32 grid) → object grounding (Grounded-SAM2) → VLM rejection-sampling of flow visualizations to filter implausible videos. Executor ([§3.2](https://arxiv.org/html/2510.08568v1#S3.SS2)): Kabsch for rigid transforms, particle-based MPC for deformables, trajectory optimization (Levenberg–Marquardt) with smoothness+collision costs. Zero-shot, it beats zero-shot baselines (AVDC, VidBot) and demo-trained Diffusion Policy (10–30 demos). Costs: ~2 min/plan (video-gen + depth dominate; MegaSaM ~100s, [§4.5](https://arxiv.org/html/2510.08568v1#S4.SS5)); open-loop; failures concentrate in the last mile — grasp 38%, execution 37% ([§4.4](https://arxiv.org/html/2510.08568v1#S4.SS4)). Veo hits 80% success even without a goal image.
+
+## How this relates to what I've read
+Contribution type: a **new system + a representation bet** — *object flow as the embodiment-agnostic bridge from generated video to action*. Sharpest tie is [[2026-f2f-ap-flow-to-future-async-policy]]: same representation (per-object flow as the task-relevant motion abstraction), opposite poles on everything else — F2F-AP *learns* to predict flow one Δ_total ahead to patch control latency (closed-loop, real-time, trained on demos); NovaFlow *distills* whole-task flow from an off-the-shelf generated video (open-loop, ~2 min, zero-shot, no training). Together they bracket the object-flow interface's two ends — hence the new [[object-flow]] topic. Against [[2026-do-as-i-do-dexterous-manipulation-data]]: the same video→segment→track→optimize pipeline, but Do-as-I-Do mines *real human* video to *generate training data*, NovaFlow imagines *synthetic* video to *plan zero-shot*; both hit the same wall — a kinematic/object-centric representation under-determines *contact*, so the "last mile" (grasp/force) dominates failures. **Phrase-collision warning:** NovaFlow's "flow" is object flow, **not** the flow-matching of the RTC/π₀.₇/SAIL/BPP policy cluster. Video-generator-as-imagined-plan also places it beside [[2026-a-frame-is-worth-one-token]] under [[world-models]] — but NovaFlow *consumes* an off-the-shelf generator rather than learning one.
+
+## 🟡 Your take (open)
+- [ ] **Critical — is object flow the right interface, or does the win hide in the task set?** 75% of failures are grasp (38%) + execution (37%), i.e. exactly the hand-object *contact* that object flow doesn't encode. Is "flow is robust, the last mile is the bottleneck" a real decomposition, or an artifact of tasks where object motion ≈ task success (pour, hang, water) rather than contact-dominated ones (tight insertion, wiping, screwing) where the flow would be right and the task still fail?
+- [ ] **Critical / Sutton — does the paradigm scale or is it fundamentally offline?** ~2 min/plan, open-loop, dominated by video-gen + depth-lift; Veo already beats Wan (80%). Does this get strictly better as video models improve (a Bitter-Lesson win — offload everything to a bigger generator), or is the *hand-engineered* executor (Kabsch / particle-MPC / Levenberg–Marquardt) the un-scalable part that a learned policy would eventually beat?
+- [ ] **Creative — close the loop by fusing the two object-flow poles.** Stated future work is closed-loop replanning. NovaFlow plans long-horizon flow open-loop; [[2026-f2f-ap-flow-to-future-async-policy]] predicts short-horizon flow in real time. Is the natural synthesis a two-timescale object-flow controller — NovaFlow proposes, F2F-AP-style prediction re-grounds mid-execution — and what breaks (drift between imagined and real object, replanning latency)?
+- [ ] **Creative — where does the object-flow abstraction stop paying off?** It discards appearance for transfer, but deformables already need particle-MPC because rigid flow under-determines them. Articulated objects, multi-object, tool-use, contact-rich — is there a *richer but still embodiment-agnostic* interface (contact points, affordance flow, force-annotated flow) that dominates, and would you add it upstream (better flow) or downstream (better executor)?
+- [ ] **Goal-driven — is flow a task-spec you'd build a force controller on?** For the contact-rich manipulation you target, NovaFlow effectively says "get object motion right; execution is someone else's problem." Is object flow a useful *reference* you'd feed into an [[2026-impact-internal-model-predictive-control-forceful]]-style internal-model force loop — plan in flow, execute in force — or does discarding contact/force *at the representation level* make it the wrong interface for exactly your problem?
+
+## Q&A log
+2026-07-12 — Ingested via /read-paper (effort med), at the user's request to focus on the **cost/benefit of flow**. Source: arXiv HTML v1 (https://arxiv.org/html/2510.08568v1), cs.RO; title/authors (Hongyu Li, Konidaris — Brown; Sun, Fu — Robotics and AI Institute). **Terminology check surfaced at ingest:** "flow" here = 3D object flow / point tracking (a perception→action representation), *not* flow-matching generative modeling — the sense the user's prior reads (RTC/π₀.₇/SAIL/BPP) use. Cost/benefit reframed onto object flow as the intermediate interface. Runtime ~2 min (Table 2, §4.5); last-mile failure split grasp 38% / execution 37% (§4.4); goal-image ablation Wan 46%→15%, Veo 80% no-goal (Table 1, §4.4). Code repo not confirmed at med effort.
+
+**AI reading notes (mine — not 'Your take'):**
+- **Benefit of flow (why it works):** object flow is the *right level of abstraction* to make an uncontrollable pixel generator useful — it converts "a plausible video" into a metric, embodiment-agnostic motion target executable analytically (no policy, no demos), and it's the empirically *robust* stage (VLM rejection-sampling filters bad flows upstream). This is the real contribution: a clean decoupling of imagination (video) → intent (flow) → execution (Kabsch/MPC).
+- **Cost of flow (what it buys you into):** object flow is *contact-blind* and *open-loop*. It nails where the object should go but says nothing about how the hand should grasp/press to get it there — so 75% of failures land in the last mile, and the abstraction that enables transfer is the same one that discards the contact information deciding success. Plus ~2 min/plan and no closed-loop correction (open-loop trust in an imagined video; wrong video → wrong flow, only partly caught by rejection sampling).
+- **How to improve:** close the loop (re-distill flow from live observation mid-execution, à la F2F-AP); enrich the interface with contact/affordance so the last mile is specified, not delegated; report a contact-rich task split to test whether "flow is robust" survives outside motion≈success tasks; characterize failure of a *wrong* generated video, not just tracking error.

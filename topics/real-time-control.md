@@ -19,6 +19,7 @@ policies that jointly predict future observations *and* actions, and are heavier
 - [[2026-realtime-vla-v2-fast-smooth-accurate]] — full-stack *systems* recipe (calibration + QP/MPC + learned optimal speed) to run a trained VLA fast on real hardware.
 
 **World-action models — carry RTC's async idea into joint world+action prediction**
+- [[2026-touchwam-tactile-dexterous-world-action]] — **TouchWAM**: executes 16 of 32 actions under RTC, skips video decode, and between replans a tactile reflex rewrites the rest of the chunk when measured touch leaves the prediction (gate ~67 ms after a push).
 - [[2026-flash-wam-distillation-world-action-models]] — **Flash-WAM**: modality-aware distillation (video vs action streams distilled differently, matched to each modality's SNR) → ~23× speedup.
 - [[2026-unified-4d-world-action-modeling]] — **X-WAM**: 4D (multi-view RGB-D + recon) world-action DiT; *asynchronous noise sampling* decodes actions in ~5 steps while video uses 25.
 - [[2026-f2f-ap-flow-to-future-async-policy]] — **F2F-AP**: predict the *future observation* (per-object flow) the robot will face, condition an async policy on it — attacks the stale-world problem RTC's action-only smoothing can't.
@@ -33,6 +34,17 @@ policies that jointly predict future observations *and* actions, and are heavier
   controller runs reactively; the slow VLA only emits low-rate **FSQ motion tokens** into the controller's
   learned interface. No chunk seams, no stale frames — the maximal-commitment, pure-action, no-world-rollout
   extreme of the action/observation axis below.
+- [[2026-envisioning-agentic-robotics]] — **Agentic Robotics**: reframes the cluster's latency problem
+  as an evaluation requirement: keep world time running during inference, report observation age and
+  deadlines, and separate model capability from complete closed-loop system performance.
+- [[2026-flashrobo-realtime-reasoning-policy]] — **FlashRobo**: keeps PEAR's text-pose policy
+  and shortens its chain of thought. Median LIBERO rate 0.53→1.37 Hz. One decision is still one pose.
+- [[2026-live-imitation-robot-learning-minutes]] — **Live Imitation**: train and serve on the
+  same GPUs during collection, so the weights under correction are a median of 115 ms old. The
+  score is minutes from power-on. See [time-efficiency](time-efficiency.md).
+- [[2026-cleo-robot-use-to-robot-dev]] — **Cléo**: does not speed the frontier model up. It amortizes
+  that model into a post-trained π0.5 (~45 ms) and removes it from the loop. The slow search happens
+  in sim, with privileged state.
 
 ## Reading synthesis — open problems & the unique WAM challenges
 *(AI synthesis across the cluster — not the human's take; the per-note 🟡 prompts are still open.)*

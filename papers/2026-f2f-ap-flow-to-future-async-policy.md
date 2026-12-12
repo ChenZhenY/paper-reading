@@ -8,7 +8,7 @@ summary: "Compensates control latency in dynamic manipulation by predicting per-
 url: https://arxiv.org/abs/2604.02408
 pdf: https://arxiv.org/pdf/2604.02408
 html: https://arxiv.org/html/2604.02408v2
-topics: [real-time-control, robotic-manipulation, diffusion-models]
+topics: [real-time-control, robotic-manipulation, diffusion-models, object-flow]
 status: skimmed
 rating:
 related: [2025-real-time-chunking-action-flow-policies, 2026-unified-4d-world-action-modeling, 2026-flash-wam-distillation-world-action-models]

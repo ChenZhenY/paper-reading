@@ -12,7 +12,7 @@ There is no database server. The "database" is:
 - `graph.html` — an interactive, Obsidian-style force-graph of papers + topics (built by
   `tools/build_graph.py`), regenerated from the same frontmatter. A view, not a source.
 - `topics/` — one page per topic (each declaring an `area:`), an evolving taxonomy grouped into a
-  few **areas** (currently `robotics`, `language-models`); the by-area tree lives in `topics/README.md`.
+  few **areas** (currently `robotics`, `language-models`, `generative-models`, `vision`); the by-area tree lives in `topics/README.md`.
 - Plain-text search (`rg`) over all of the above.
 
 Before writing or answering, **read `INDEX.md` and grep `papers/` + `topics/`** so your
@@ -35,7 +35,7 @@ pdf:              # direct PDF link
 html:             # arxiv/ar5iv HTML link if it exists (deep-linkable) — else omit
 code:             # repo link if any — else omit
 topics: []        # lowercase-kebab slugs, reuse existing ones from topics/
-status:           # skimmed | read | deep
+status:           # queued | skimmed | read | deep   (queued = on the list, unread — see /add-to-list)
 rating:           # 1-5, OPTIONAL — the human sets this, not you
 related: []       # slugs of related notes in papers/
 added:            # YYYY-MM-DD
@@ -103,6 +103,9 @@ add a dependency only when a script genuinely needs it, via `uv add <pkg>` (upda
 ## Skills
 
 - `/read-paper <url|path> [--effort low|med|high]` — ingest a paper into a note.
+- `/add-to-list <url> [--note "…"]` — bookmark an *unread* paper: frontmatter + topics + `related:` +
+  a 1–3 sentence AI hot take from the DB (`status: queued`, template `templates/queued.md`). No summary
+  sections, no take-prompts. `/read-paper` on the stub later upgrades it in place.
 - `/reorganize` — re-derive the taxonomy (areas + topics) and cross-links; regenerate `INDEX.md`.
 - `/map <topic|all>` — Mermaid graph + prose overview of a topic or the whole DB.
 - `/graph` — regenerate `graph.html`, an interactive force-graph of papers + topics; open it in a browser.
